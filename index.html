@@ -1,55 +1,438 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kurdistan Flux</title>
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --sheet: #161618;
+      --card: #262629;
+      --card-hover: #303035;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #fe2c55;
+      --accent-hover: #e42349;
+      --gold: #f5b942;
+      --link: #3b82f6;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 420px;
+      background: var(--sheet);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 6px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .content {
+      padding: 12px 22px 22px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: -0.4px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--card-hover); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .phone-box {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+    }
+
+    .prefix {
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--text);
+      border-left: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .input {
+      width: 100%;
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0 13px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .phone-input {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .or-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .or-line::before, .or-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .legal {
+      margin-top: 22px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .legal a { color: var(--link); text-decoration: none; }
+
+    .footer {
+      background: #111113;
+      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer button {
+      background: none;
+      border: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #d4d4d8;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .error {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #fb7185;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-  <div id="app">
-    <h2>Kurdistan Flux</h2>
-    <p id="status">چاڤەڕێی بارکرنێ...</p>
-    <button id="loginBtn">چوونا ژوور ب Google</button>
-  </div>
+  <main class="sheet">
+    <div class="topbar">
+      <button id="helpBtn" class="icon-btn" type="button" title="یارمەتی">?</button>
+      <button id="reloadBtn" class="icon-btn" type="button" title="داخستن / نویکرن">✕</button>
+    </div>
+
+    <!-- SIGN UP (وەک وێنێ ٢) -->
+    <section id="signupView" class="content">
+      <h1>Sign up for Kurdistan Flux</h1>
+      <div class="stack">
+        <div class="phone-box">
+          <span class="prefix">IQ +964 ▾</span>
+          <input id="phoneInput" class="input phone-input" type="tel" placeholder="Phone number" />
+        </div>
+        <button id="phoneContinueBtn" class="btn btn-primary" type="button">Continue</button>
+      </div>
+
+      <div class="or-line">or</div>
+
+      <div class="stack">
+        <button id="toggleEmailSignup" class="btn" type="button">✉️ Continue with Email</button>
+        <div id="emailSignupPanel" class="stack hidden">
+          <input id="signupEmail" class="input" type="email" placeholder="Email" />
+          <input id="signupPass" class="input" type="password" placeholder="Password (6+ chars)" />
+          <button id="signupEmailBtn" class="btn btn-primary" type="button">Create account</button>
+        </div>
+        <button class="btn other-provider" type="button">📘 Continue with Facebook</button>
+        <button class="btn other-provider" type="button"> Continue with Apple</button>
+        <button class="btn google-btn" type="button">G Continue with Google</button>
+      </div>
+
+      <p class="legal">
+        By continuing with an account located in Iraq, you agree to our
+        <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.
+      </p>
+      <div id="signupStatus" class="status"></div>
+    </section>
+
+    <!-- LOG IN (وەک وێنێ ٣) -->
+    <section id="loginView" class="content hidden">
+      <h1>Log in to Kurdistan Flux</h1>
+      <div class="stack">
+        <button id="toggleEmailLogin" class="btn" type="button">👤 Use phone / email / username</button>
+        <div id="emailLoginPanel" class="stack hidden">
+          <input id="loginEmail" class="input" type="email" placeholder="Email" />
+          <input id="loginPass" class="input" type="password" placeholder="Password" />
+          <button id="loginEmailBtn" class="btn btn-primary" type="button">Log in</button>
+        </div>
+        <button class="btn other-provider" type="button">📘 Continue with Facebook</button>
+        <button class="btn other-provider" type="button"> Continue with Apple</button>
+        <button class="btn google-btn" type="button">G Continue with Google</button>
+      </div>
+
+      <p class="legal">
+        By continuing with an account located in Iraq, you agree to our
+        <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.
+      </p>
+      <div id="loginStatus" class="status"></div>
+    </section>
+
+    <!-- SIGNED IN -->
+    <section id="accountView" class="content hidden" style="text-align:center;">
+      <span id="roleBadge" class="badge">MEMBER</span>
+      <h1 id="accountName" style="margin-bottom:8px;">Kurdistan Flux</h1>
+      <p id="accountEmail" class="status"></p>
+      <div class="stack" style="margin-top:18px;">
+        <button id="logoutBtn" class="btn btn-primary" type="button">Log out</button>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error" style="padding:0 22px 12px;"></div>
+
+    <div id="footerBar" class="footer">
+      <span id="footerText">Already have an account?</span>
+      <button id="switchBtn" type="button">Log in</button>
+    </div>
+  </main>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithRedirect,
+      getRedirectResult,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-    const firebaseConfig = window.KF_FIREBASE || {
+    const OWNER_EMAIL = "r4mazan.11@gmail.com";
+
+    const app = initializeApp({
+      apiKey: "PUT_YOUR_API_KEY_HERE",
+      authDomain: "kurdistanflux.firebaseapp.com",
       projectId: "kurdistanflux"
-      // کلیلێن د یێن firebaseConfig ل ڤێرێ دانیە
-    };
-
-    const app = initializeApp(firebaseConfig);
+    });
     const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
+    const googleProvider = new GoogleAuthProvider();
 
-    const statusEl = document.getElementById("status");
-    const loginBtn = document.getElementById("loginBtn");
+    let isLogin = false;
 
-    getRedirectResult(auth).catch((err) => {
-      statusEl.textContent = "خەلەتی: " + err.message;
+    const signupView = document.getElementById("signupView");
+    const loginView = document.getElementById("loginView");
+    const accountView = document.getElementById("accountView");
+    const footerBar = document.getElementById("footerBar");
+    const footerText = document.getElementById("footerText");
+    const switchBtn = document.getElementById("switchBtn");
+    const errorBox = document.getElementById("errorBox");
+    const signupStatus = document.getElementById("signupStatus");
+    const loginStatus = document.getElementById("loginStatus");
+
+    function setStatus(msg) {
+      signupStatus.textContent = msg;
+      loginStatus.textContent = msg;
+    }
+
+    function showError(err) {
+      errorBox.textContent = `${err?.code || "error"}: ${err?.message || err}`;
+    }
+
+    function applyAuthMode() {
+      signupView.classList.toggle("hidden", isLogin);
+      loginView.classList.toggle("hidden", !isLogin);
+      footerText.textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+      switchBtn.textContent = isLogin ? "Sign up" : "Log in";
+      errorBox.textContent = "";
+    }
+
+    switchBtn.addEventListener("click", () => {
+      isLogin = !isLogin;
+      applyAuthMode();
     });
 
-    loginBtn.addEventListener("click", () => {
-      signInWithRedirect(auth, provider);
+    document.getElementById("reloadBtn").addEventListener("click", () => location.reload());
+    document.getElementById("helpBtn").addEventListener("click", () => {
+      setStatus("بۆ دەسهەلاتا OWNER ب r4mazan.11@gmail.com بچۆ ژوور.");
     });
 
-    onAuthStateChanged(auth, async (user) => {
+    document.getElementById("toggleEmailSignup").addEventListener("click", () => {
+      document.getElementById("emailSignupPanel").classList.toggle("hidden");
+    });
+    document.getElementById("toggleEmailLogin").addEventListener("click", () => {
+      document.getElementById("emailLoginPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("phoneContinueBtn").addEventListener("click", () => {
+      const phone = document.getElementById("phoneInput").value.trim();
+      setStatus(phone ? `ژمارا +964${phone} هاتە وەرگرتن.` : "ژمارەیا مۆبایلێ بنووسە.");
+    });
+
+    document.querySelectorAll(".google-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        errorBox.textContent = "";
+        setStatus("برین بۆ Google...");
+        try {
+          await signInWithRedirect(auth, googleProvider);
+        } catch (err) {
+          showError(err);
+        }
+      });
+    });
+
+    document.querySelectorAll(".other-provider").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setStatus("ئەڤ ڕێکە هێشتا ل Firebase چالاک نەکریە؛ ب Google یان Email بچۆ ژوور.");
+      });
+    });
+
+    document.getElementById("signupEmailBtn").addEventListener("click", async () => {
+      errorBox.textContent = "";
+      const email = document.getElementById("signupEmail").value.trim();
+      const pass = document.getElementById("signupPass").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        showError(err);
+      }
+    });
+
+    document.getElementById("loginEmailBtn").addEventListener("click", async () => {
+      errorBox.textContent = "";
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        showError(err);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    getRedirectResult(auth).catch((err) => showError(err));
+
+    onAuthStateChanged(auth, (user) => {
       if (user) {
-        const isOwner = user.email === "r4mazan.11@gmail.com";
-        statusEl.textContent = `بخێرهاتی ${user.displayName || user.email} (${isOwner ? "Owner" : "Member"})`;
-        await setDoc(doc(db, "users", user.uid), {
-          email: user.email,
-          name: user.displayName || "",
-          role: isOwner ? "owner" : "member",
-          lastSeen: serverTimestamp()
-        }, { merge: true });
+        signupView.classList.add("hidden");
+        loginView.classList.add("hidden");
+        footerBar.classList.add("hidden");
+        accountView.classList.remove("hidden");
+
+        const isOwner = (user.email || "").toLowerCase() === OWNER_EMAIL;
+        document.getElementById("roleBadge").textContent = isOwner ? "OWNER" : "MEMBER";
+        document.getElementById("accountName").textContent = user.displayName || "Kurdistan Flux";
+        document.getElementById("accountEmail").textContent = user.email || "";
       } else {
-        statusEl.textContent = "هیڤیدارین ب گووگڵی بچە ژوور";
+        accountView.classList.add("hidden");
+        footerBar.classList.remove("hidden");
+        applyAuthMode();
       }
     });
   </script>
