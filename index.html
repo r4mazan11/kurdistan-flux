@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kurdistan Flux</title>
+</head>
+<body>
+  <div id="app">
+    <h2>Kurdistan Flux</h2>
+    <p id="status">چاڤەڕێی بارکرنێ...</p>
+    <button id="loginBtn">چوونا ژوور ب Google</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = window.KF_FIREBASE || {
+      projectId: "kurdistanflux"
+      // کلیلێن د یێن firebaseConfig ل ڤێرێ دانیە
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const statusEl = document.getElementById("status");
+    const loginBtn = document.getElementById("loginBtn");
+
+    getRedirectResult(auth).catch((err) => {
+      statusEl.textContent = "خەلەتی: " + err.message;
+    });
+
+    loginBtn.addEventListener("click", () => {
+      signInWithRedirect(auth, provider);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const isOwner = user.email === "r4mazan.11@gmail.com";
+        statusEl.textContent = `بخێرهاتی ${user.displayName || user.email} (${isOwner ? "Owner" : "Member"})`;
+        await setDoc(doc(db, "users", user.uid), {
+          email: user.email,
+          name: user.displayName || "",
+          role: isOwner ? "owner" : "member",
+          lastSeen: serverTimestamp()
+        }, { merge: true });
+      } else {
+        statusEl.textContent = "هیڤیدارین ب گووگڵی بچە ژوور";
+      }
+    });
+  </script>
+</body>
+</html>
